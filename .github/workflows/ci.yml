@@ -30,7 +30,7 @@ jobs:
         with:
           entrypoint: ./run-build.sh
           args: |
-            ${{ inputs.version_name }}          
+            ${{ inputs.override_ref_name }}          
       - uses: actions/upload-artifact@v7
         if: always()
         with:
