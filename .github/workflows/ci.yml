@@ -7,12 +7,18 @@ on:
       - '**'
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      override_ref_name:
+        description: 'Override ref name passed to run-build.sh'
+        required: false
+        type: string
 jobs:
   build-in-docker-job:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
         with:
           key: '${{ github.ref_name }}-cargo'
           path: |
@@ -23,12 +29,14 @@ jobs:
       - uses: docker://ghcr.io/galkinvv/manycross2014:rust-1.91.0
         with:
           entrypoint: ./run-build.sh
-      - uses: actions/upload-artifact@v4
+          args: |
+            ${{ inputs.version_name }}          
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Windows .exe
           path: target/artifacts/*.exe
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Linux binaries (x86_64 and aarch64)

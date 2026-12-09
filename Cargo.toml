@@ -4,7 +4,7 @@
 [package]
 edition = '2024'
 name = 'memtest_vulkan'
-version = '0.6.0'
+version = '0.6.90'
 rust-version = "1.89"
 
 [dependencies]
