@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       override_ref_name:
-        description: 'Override ref name passed to run-build.sh'
+        description: 'Override ref name passed to run-build.sh, like v0.6.91-alpha'
         required: false
         type: string
 jobs:
