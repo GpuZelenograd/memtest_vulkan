@@ -26,7 +26,7 @@ jobs:
             !target/artifacts/
             /cargo/registry/cache/
             /cargo/registry/src/
-      - uses: docker://ghcr.io/galkinvv/manycross2014:rust-1.91.0
+      - uses: docker://ghcr.io/galkinvv/manycross2014:rust-1.99.0
         with:
           entrypoint: ./run-build.sh
           args: |
@@ -41,7 +41,7 @@ jobs:
         with:
           name: Linux binaries (x86_64 and aarch64)
           path: target/artifacts/*Linux*
-      - uses: docker://ghcr.io/galkinvv/manycross2014:rust-1.91.0
+      - uses: docker://ghcr.io/galkinvv/manycross2014:rust-1.99.0
         if: always()
         with:
           entrypoint: ./run-lint.sh

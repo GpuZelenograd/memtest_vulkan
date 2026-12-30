@@ -4,13 +4,13 @@
 [package]
 edition = '2024'
 name = 'memtest_vulkan'
-version = '0.6.90'
-rust-version = "1.89"
+version = '0.6.92'
+rust-version = "1.99"
 
 [dependencies]
 byte-strings = '0.3.1'
 mortal = { git = 'https://github.com/GpuZelenograd/mortal.git', tag = '2025-windows-sys-migration' }
-chrono = '0.4.42'
+chrono = "0.4.46"
 hhmmss = '0.1.0'
 
 [features]
@@ -29,7 +29,7 @@ version = '0.30.1'
 
 [dependencies.libloading]
 default-features = false
-version = '0.9.0'
+version = "0.9.1"
 
 
 [dependencies.erupt]
