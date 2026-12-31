@@ -6,7 +6,6 @@ mod ram;
 
 pub use erupt::{CustomEntryLoader, LoaderError}; // republish for vendored part
 
-use byte_strings::c_str;
 use core::cmp::{max, min};
 use erupt::{
     DeviceLoader, ExtendableFrom, InstanceLoader, ObjectHandle,
@@ -14,7 +13,6 @@ use erupt::{
     vk,
 };
 use erupt_vendored_utils_loading::{EntryLoader, new_loader};
-use hhmmss::Hhmmss;
 use std::{
     env,
     ffi::{CStr, OsString, c_void},
@@ -59,7 +57,7 @@ impl<const N: usize> core::ops::Deref for CStrStaticPtr<N> {
 unsafe impl<const N: usize> Sync for CStrStaticPtr<N> {}
 
 const VK_LOADER_DEBUG: &str = "VK_LOADER_DEBUG";
-const LAYER_KHRONOS_VALIDATION: &CStr = c_str!("VK_LAYER_KHRONOS_validation");
+const LAYER_KHRONOS_VALIDATION: &CStr = c"VK_LAYER_KHRONOS_validation";
 static LAYER_KHRONOS_VALIDATION_ARRAY: CStrStaticPtr<1> =
     CStrStaticPtr([LAYER_KHRONOS_VALIDATION.as_ptr()]);
 
@@ -667,9 +665,9 @@ fn prepare_and_test_device<Writer: std::io::Write>(
         unsafe { device.create_shader_module(&create_info, None) }.unwrap_or_display(env);
 
     let pipeline_infos = [
-        c_str!("read"),
-        c_str!("write"),
-        c_str!("emulate_write_bugs"),
+        c"read",
+        c"write",
+        c"emulate_write_bugs",
     ]
     .map(|name| {
         let shader_stage = vk::PipelineShaderStageCreateInfoBuilder::new()
@@ -1084,7 +1082,7 @@ fn test_device<Writer: std::io::Write>(
                     last_buffer_out.get_error_addresses_and_count(test_offset)
                 {
                     last_error_state =
-                        format!("LAST ERROR at {}", first_iter_start.elapsed().hhmmssxxx());
+                        format!("LAST ERROR at {}", output::HHMMSSxxx(first_iter_start.elapsed()));
                     close::raise_status_bit(close::app_status::RUNTIME_ERRORS);
                     let test_elems = test_window_size / ELEMENT_SIZE;
                     write!(
@@ -1157,7 +1155,7 @@ fn test_device<Writer: std::io::Write>(
                     "use Ctrl+C to stop it when you decide it's enough"
                 )?;
             } else {
-                let formatted_time_hhmmss = (moment_iter_ends - first_iter_start).hhmmssxxx();
+                let formatted_time_hhmmss = output::HHMMSSxxx(moment_iter_ends - first_iter_start);
                 writeln!(
                     log_dupler,
                     "{}    written:{:7.1}GB{:7.1}GB/s      checked:{:7.1}GB{:7.1}GB/s     {}",

@@ -2,29 +2,28 @@
 #cargo fmt
 
 [package]
-edition = '2024'
-name = 'memtest_vulkan'
-version = '0.6.92'
+edition = "2024"
+name = "memtest_vulkan"
+version = "0.6.92"
 rust-version = "1.99"
 
 [dependencies]
-byte-strings = '0.3.1'
-mortal = { git = 'https://github.com/GpuZelenograd/mortal.git', tag = '2025-windows-sys-migration' }
-chrono = "0.4.46"
-hhmmss = '0.1.0'
+memtest_vulkan_build = { path = "./memtest_vulkan_build" }
+mortal = { git = "https://github.com/GpuZelenograd/mortal.git", tag = "v0.2.90" }
+humantime = "2.4.0"
 
 [features]
 verbose = []
 
-[target.'cfg(windows)'.dependencies.windows-sys]
+[target."cfg(windows)".dependencies.windows-sys]
 default-features = false
-features = ['Win32_System_Console', 'Win32_Foundation', 'Win32_System_Threading']
-version = '0.61.2'
+features = ["Win32_System_Console", "Win32_Foundation", "Win32_System_Threading"]
+version = "0.61.2"
 
-[target.'cfg(unix)'.dependencies.nix]
+[target."cfg(unix)".dependencies.nix]
 default-features = false
-features = ['signal']
-version = '0.30.1'
+features = ["signal"]
+version = "0.32.0"
 
 
 [dependencies.libloading]
@@ -34,13 +33,10 @@ version = "0.9.1"
 
 [dependencies.erupt]
 default-features = false
-version = '0.23'
-
-[dependencies.memtest_vulkan_build]
-path = './memtest_vulkan_build'
+version = "0.23"
 
 [workspace]
-members = ['memtest_vulkan_build']
+members = ["memtest_vulkan_build"]
 
 # produce small file size release builds
 [profile.release]

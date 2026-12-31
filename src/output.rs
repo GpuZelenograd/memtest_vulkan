@@ -40,10 +40,24 @@ pub struct NowTime;
 
 impl fmt::Display for NowTime {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        use chrono::{DateTime, SecondsFormat, Utc};
-        let now = std::time::SystemTime::now();
-        let now: DateTime<Utc> = now.into();
-        write!(f, "{}", now.to_rfc3339_opts(SecondsFormat::Micros, true))
+        use humantime::format_rfc3339_micros;
+        format_rfc3339_micros(std::time::SystemTime::now()).fmt(f)
+    }
+}
+
+pub struct HHMMSSxxx(pub std::time::Duration);
+
+impl fmt::Display for HHMMSSxxx {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let total = self.0.as_secs();
+        write!(
+            f,
+            "{:02}:{:02}:{:02}.{:03}",
+            total / 3600,
+            total % 3600 / 60,
+            total % 60,
+            self.0.subsec_millis()
+        )
     }
 }
 
