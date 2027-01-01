@@ -23,7 +23,7 @@ jobs:
           key: '${{ github.ref_name }}-cargo'
           path: |
             target/
-            !target/artifacts/
+            !target/artifacts/**
             /cargo/registry/cache/
             /cargo/registry/src/
       - uses: docker://ghcr.io/galkinvv/manycross2014:rust-1.101.0
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: Windows .exe
+          name: Windows .exe variants
           path: target/artifacts/*.exe
       - uses: actions/upload-artifact@v7
         if: always()

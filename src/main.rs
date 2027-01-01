@@ -238,8 +238,8 @@ struct MostlyZeroArr<const LEN: usize>([u32; LEN]);
 impl<const LEN: usize> fmt::Display for MostlyZeroArr<LEN> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         if LEN < 8 {
-            for i in 0..LEN {
-                write!(f, "0x{:08X} ", self.0[i])?;
+            for vali in self.0.iter().take(LEN) {
+                write!(f, "0x{:08X} ", vali)?;
             }
             return Ok(());
         }
@@ -1482,17 +1482,15 @@ fn list_devices_ordered_labaled_from_1<Writer: std::io::Write>(
 
         let memory_props = d.4;
         let mut total_mem_estimation = 0i64;
-        for i in 0..memory_props.memory_heap_count as usize {
-            if !memory_props.memory_heaps[i]
-                .flags
-                .contains(vk::MemoryHeapFlags::DEVICE_LOCAL)
-            {
+        for heap in memory_props
+            .memory_heaps
+            .iter()
+            .take(memory_props.memory_heap_count as usize)
+        {
+            if !heap.flags.contains(vk::MemoryHeapFlags::DEVICE_LOCAL) {
                 continue;
             }
-            total_mem_estimation = max(
-                total_mem_estimation,
-                memory_props.memory_heaps[i].size as i64,
-            );
+            total_mem_estimation = max(total_mem_estimation, heap.size as i64);
         }
         numbered_devices.push(NamedComputeDevice {
             label: std::format!(
