@@ -664,12 +664,7 @@ fn prepare_and_test_device<Writer: std::io::Write>(
     let shader_mod =
         unsafe { device.create_shader_module(&create_info, None) }.unwrap_or_display(env);
 
-    let pipeline_infos = [
-        c"read",
-        c"write",
-        c"emulate_write_bugs",
-    ]
-    .map(|name| {
+    let pipeline_infos = [c"read", c"write", c"emulate_write_bugs"].map(|name| {
         let shader_stage = vk::PipelineShaderStageCreateInfoBuilder::new()
             .stage(vk::ShaderStageFlagBits::COMPUTE)
             .module(shader_mod)
@@ -1081,8 +1076,10 @@ fn test_device<Writer: std::io::Write>(
                 if let Some((error_range, total_errors)) =
                     last_buffer_out.get_error_addresses_and_count(test_offset)
                 {
-                    last_error_state =
-                        format!("LAST ERROR at {}", output::HHMMSSxxx(first_iter_start.elapsed()));
+                    last_error_state = format!(
+                        "LAST ERROR at {}",
+                        output::HHMMSSxxx(first_iter_start.elapsed())
+                    );
                     close::raise_status_bit(close::app_status::RUNTIME_ERRORS);
                     let test_elems = test_window_size / ELEMENT_SIZE;
                     write!(
