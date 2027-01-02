@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 (
     # getting all below targets to link may be a bit tricky, especially x86_64-win7-windows-gnu,
     # so prepared Docker builder image provided at https://github.com/galkinvv/manycross2014/pkgs/container/manycross2014
