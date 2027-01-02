@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 (
     set -xeu
     cargo fmt --check --all
